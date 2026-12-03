@@ -31,24 +31,23 @@ export function SiteHeader() {
           <Image
             src="/logo.png"
             alt="Apex Legal logo"
-            width={120}
-            height={42}
+            width={215}
+            height={245}
             priority
-            style={{ height: "42px", width: "auto" }}
-          />
-          <span
+            unoptimized
             style={{
-              display: "inline-block",
-              color: "#0b1f3a",
-              fontWeight: 700,
-              fontSize: "20px",
-              whiteSpace: "nowrap",
-              opacity: 1,
-              visibility: "visible",
+              height: "76px",
+              width: "auto",
+              maxHeight: "none",
+              maxWidth: "none",
+              padding: 0,
+              background: "transparent",
+              border: "none",
+              borderRadius: 0,
+              boxShadow: "none",
+              display: "block",
             }}
-          >
-            Apex Legal
-          </span>
+          />
         </a>
 
         <nav
