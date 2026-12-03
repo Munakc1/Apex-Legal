@@ -82,33 +82,38 @@ export function DisclaimerModal() {
         </h2>
 
         <p style={pStyle}>
-          The content of this website (www.theapexlegal.com) is for
-          informational purposes only and should not be interpreted as
-          soliciting or advertisement. No material/information provided on this
-          website should be construed as legal advice. This website is not an
-          attempt to advertise or solicit clients, and does not seek to create
-          or invite any lawyer-client relationship.
+          The content of this website (www.theapexlegal.com) is provided solely
+          for general informational purposes and should not be construed as
+          solicitation or advertisement. Nothing contained on this website
+          shall be interpreted as legal advice or as an attempt to solicit or
+          advertise legal services. Accessing or using this website does not
+          create, nor is it intended to create, an advocate-client or
+          lawyer-client relationship between Apex Legal and any visitor.
         </p>
 
         <p style={pStyle}>
-          Careful attention has been given to ensure that the information
-          provided herein is accurate and up-to-date. However, apexlegal is not
-          responsible for any reliance that a reader places on such information
-          and shall not be liable for any loss or damage caused due to any
-          inaccuracy in or exclusion of any information, or its interpretation
-          thereof. Reader is advised to confirm the veracity of the same from
-          independent and expert sources.
+          While reasonable care has been taken to ensure that the information
+          published on this website is accurate and up to date, Apex Legal
+          makes no representation or warranty, express or implied, regarding
+          its accuracy, completeness or reliability. Apex Legal shall not be
+          responsible or liable for any loss or damage arising from any
+          reliance placed on such information, including any errors, omissions
+          or interpretation thereof. Visitors are advised to independently
+          verify the information and seek appropriate professional advice
+          before acting upon it.
         </p>
 
         <p style={pStyle}>
-          This website uses cookies on its website to improve its usability.
-          This helps us in providing a good user experience and to also help in
-          improving our website. By continuing to use our website without
-          changing your privacy settings first, you agree to use our cookies.
+          This website uses cookies to enhance website functionality, improve
+          usability and provide a better user experience. By continuing to
+          access or use this website, subject to your applicable privacy
+          settings and consent preferences, you acknowledge the use of cookies
+          in accordance with our Cookie Policy.
         </p>
 
         <p style={{ ...pStyle, margin: "0 0 20px" }}>
-          You can visit the{" "}
+          By accessing or using this website, you acknowledge that you have read
+          and agree to be bound by our{" "}
           <Link href="/terms-of-use" style={linkStyle}>
             Terms of Use
           </Link>{" "}

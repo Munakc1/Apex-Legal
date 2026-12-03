@@ -17,9 +17,13 @@ const EMAIL = "compliance.apexlegal@gmail.com";
 
 // Short text shown on the page
 const MAIN_ADDRESS_SHORT = "Sector 76, Noida, Uttar Pradesh – 201304";
-// Full address is only used for the Google Maps link
+// Full address (kept for reference)
 const MAIN_ADDRESS_FULL =
   "Unit No. 14, First Floor, Street 76, Phase 1, Commercial Complex, Sector 76, Noida, Gautam Buddha Nagar – 201304";
+
+// Google Maps link for the main office
+const MAIN_MAP_URL =
+  "https://www.google.com/maps/search/?api=1&query=Apex+Legal+Unit+14+Sector+76+Noida+Uttar+Pradesh+201316";
 
 // Main cities of India (names only)
 const branchCities = [
@@ -152,7 +156,7 @@ export function LocationsSection() {
               </div>
               <a
                 className="ls-dir"
-                href={mapsUrl(MAIN_ADDRESS_FULL)}
+                href={MAIN_MAP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
               >

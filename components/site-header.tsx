@@ -36,7 +36,19 @@ export function SiteHeader() {
             priority
             style={{ height: "42px", width: "auto" }}
           />
-          <span>Apex Legal</span>
+          <span
+            style={{
+              display: "inline-block",
+              color: "#0b1f3a",
+              fontWeight: 700,
+              fontSize: "20px",
+              whiteSpace: "nowrap",
+              opacity: 1,
+              visibility: "visible",
+            }}
+          >
+            Apex Legal
+          </span>
         </a>
 
         <nav

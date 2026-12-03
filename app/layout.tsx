@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     title: "Apex Legal – Legal and Strategic Advisory",
     description:
       "A trusted partner in business advisory and legal solutions, empowering founders, financial-market participants, families, and institutions with strategic guidance and end-to-end support. From setting up advisory-led discount broking businesses to navigating complex legal matters and litigation, we deliver expertise across Legal & Regulatory Advisory, Transaction Advisory, Taxation, ESG, Start-up Support, and Risk Management. Connect with us to book a consultation, access expert advice, and make secure online payments.",
-    images: ["/logo.png"],
+    images: ["/logo12.png"],
   },
 };
 

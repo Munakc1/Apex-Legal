@@ -7,7 +7,6 @@ import { useServicesStore } from "@/lib/store";
 import { CFG } from "@/lib/config";
 import { isValidPhone, formatPhone } from "@lacspace/phone";
 import { isValidEmail } from "@lacspace/email-validate";
-import { addTax } from "@lacspace/tax";
 import { Money } from "@lacspace/money";
 import { toast } from "@lacspace/notify/react";
 import { Reveal } from "@lacspace/ui";
@@ -132,22 +131,18 @@ export function ConsultationAndPaySection() {
       "&body=" + encodeURIComponent(constructEnquiryBody());
   };
 
-  // Payment breakdown
+  // Payment amount (no GST added: the amount entered is the amount paid)
   const numericAmount = parseFloat(amountInput);
   const isValidAmount = !isNaN(numericAmount) && numericAmount > 0;
   const amountMinor = isValidAmount ? Math.round(numericAmount * 100) : 0;
-  const rateFraction = CFG.GST_RATE / 100;
-  const taxResult = isValidAmount ? addTax(amountMinor, rateFraction) : null;
 
-  const netFormatted = taxResult ? Money.fromMinor(taxResult.net, "INR").format() : "₹0.00";
-  const taxFormatted = taxResult ? Money.fromMinor(taxResult.tax, "INR").format() : "₹0.00";
-  const grossFormatted = taxResult ? Money.fromMinor(taxResult.gross, "INR").format() : "₹0.00";
+  const totalFormatted = isValidAmount ? Money.fromMinor(amountMinor, "INR").format() : "₹0.00";
 
   const paymentNote = paymentFor + (reference.trim() ? " - " + reference.trim() : "");
 
   // Click "Pay with UPI": show QR. On mobile, also open the UPI app.
   const handlePayUPI = () => {
-    if (!isValidAmount || !taxResult) {
+    if (!isValidAmount) {
       setPayMessage("Please enter a valid amount.");
       return;
     }
@@ -163,7 +158,7 @@ export function ConsultationAndPaySection() {
       const upiUrl =
         "upi://pay?pa=" + encodeURIComponent(CFG.upi) +
         "&pn=" + encodeURIComponent(CFG.payee) +
-        "&am=" + (taxResult.gross / 100).toFixed(2) +
+        "&am=" + (amountMinor / 100).toFixed(2) +
         "&cu=INR&tn=" + encodeURIComponent(paymentNote);
       window.location.href = upiUrl;
     }
@@ -271,7 +266,7 @@ export function ConsultationAndPaySection() {
                     setPhone(e.target.value);
                     if (fieldErrors.phone) setFieldErrors({ ...fieldErrors, phone: undefined });
                   }}
-                  placeholder="+91 98176 28976"
+                  placeholder="+91 XXXXX XXXXX"
                   aria-required="true"
                   style={compactInput}
                 />
@@ -390,8 +385,8 @@ export function ConsultationAndPaySection() {
                 />
               </div>
 
-              {/* Fee and Tax Breakdown */}
-              {isValidAmount && taxResult && (
+              {/* Amount summary (GST removed) */}
+              {isValidAmount && (
                 <div
                   style={{
                     background: "var(--bg)",
@@ -402,31 +397,17 @@ export function ConsultationAndPaySection() {
                     fontSize: "13px",
                   }}
                 >
-                  <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "4px" }}>
-                    <span style={{ color: "var(--mu)" }}>Base Amount:</span>
-                    <span style={{ fontWeight: 600 }}>{netFormatted}</span>
-                  </div>
-                  <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "4px" }}>
-                    <span style={{ color: "var(--mu)" }}>GST ({CFG.GST_RATE}%):</span>
-                    <span style={{ fontWeight: 600 }}>{taxFormatted}</span>
-                  </div>
                   <div
                     style={{
                       display: "flex",
                       justifyContent: "space-between",
-                      borderTop: "1px solid var(--bd)",
-                      paddingTop: "6px",
-                      marginTop: "6px",
                       fontWeight: 700,
                       fontSize: "14px",
                       color: "var(--ac)",
                     }}
                   >
                     <span>Total Payable:</span>
-                    <span>{grossFormatted}</span>
-                  </div>
-                  <div style={{ fontSize: "11px", color: "var(--mu)", marginTop: "4px", fontStyle: "italic" }}>
-                    estimated, final invoice may vary
+                    <span>{totalFormatted}</span>
                   </div>
                 </div>
               )}
@@ -460,7 +441,7 @@ export function ConsultationAndPaySection() {
       </Reveal>
 
       {/* QR modal: opens when "Pay with UPI" is clicked */}
-      {showQr && taxResult && (
+      {showQr && isValidAmount && (
         <div
           role="dialog"
           aria-modal="true"
@@ -515,7 +496,7 @@ export function ConsultationAndPaySection() {
             </button>
 
             <h3 style={{ margin: 0, fontSize: "18px" }}>Scan to pay</h3>
-            <div style={{ fontSize: "22px", fontWeight: 700, color: "var(--ac)" }}>{grossFormatted}</div>
+            <div style={{ fontSize: "22px", fontWeight: 700, color: "var(--ac)" }}>{totalFormatted}</div>
             <div style={{ fontSize: "12px", color: "var(--mu)", textAlign: "center" }}>{paymentNote}</div>
 
             <div

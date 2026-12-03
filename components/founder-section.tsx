@@ -8,7 +8,7 @@ const extraQualifications = [
   "B.Com",
   "Qualified Research Analyst",
   "Qualified Investment Adviser",
-  "ACSI",
+  "ACSI (london)",
   "NCMP",
   "CPFA",
   "Trade Mark Attorney",

@@ -22,7 +22,7 @@ export function WhySection() {
             <div>
               <b>Regulator-aware</b>
               <span>
-                Policy inputs to SEBI and work with the Ministry of Corporate
+                Policy inputs to SEBI and worked with the Ministry of Corporate
                 Affairs.
               </span>
             </div>
